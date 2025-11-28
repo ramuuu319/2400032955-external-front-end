@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Multi-step Student Registration</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Student Registration</h1>
+    <p class="lead">A basic multi-step form (Enter name & email → Summary). Use Next and Back to navigate.</p>
+
+    <form id="regForm" novalidate>
+      <div class="steps" aria-hidden="false">
+        <div class="step-indicator" id="stepIndicator">Step <span id="currentStep">1</span> of 2</div>
+
+        <!-- Step 1 -->
+        <fieldset class="form-step" data-step="1">
+          <legend>Personal details</legend>
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" required autocomplete="name" />
+          <div class="hint">Enter full name (required)</div>
+
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" required autocomplete="email" />
+          <div class="hint">We'll use this to contact you (required)</div>
+
+          <div class="actions">
+            <button type="button" id="nextBtn" class="btn primary">Next →</button>
+          </div>
+        </fieldset>
+
+        <!-- Step 2 -->
+        <fieldset class="form-step hidden" data-step="2">
+          <legend>Summary</legend>
+          <div class="summary" id="summary" aria-live="polite"></div>
+
+          <div class="actions">
+            <button type="button" id="backBtn" class="btn">← Back</button>
+            <button type="submit" id="submitBtn" class="btn primary">Submit</button>
+          </div>
+        </fieldset>
+      </div>
+    </form>
+
+    <div id="result" class="result" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
